@@ -51,6 +51,13 @@ class TestMemoryAllocation(unittest.TestCase):
         self.assertEqual(allocation, [-1])
         self.assertEqual(remaining, [100, 200])
 
+    def test_empty_processes(self):
+        blocks = [100, 200, 300]
+        processes = []
 
+        allocation, remaining = first_fit(blocks, processes)
+
+        self.assertEqual(allocation, [])
+        self.assertEqual(remaining, [100, 200, 300])
 if __name__ == "__main__":
     unittest.main()
